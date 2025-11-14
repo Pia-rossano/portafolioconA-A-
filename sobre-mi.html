@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- OJO: acá había un espacio en "device-scal e" -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre mí</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="sobre-mi.html" class="active">Sobre mí</a></li>
+                <li><a href="proyectos.html">Proyectos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="accesibilidad">
+            <button id="aumentar">A+</button>
+            <button id="disminuir">A-</button>
+            <button id="tema">Cambiar tema</button>
+        </div>
+
+    </header>
+
+    <section class="seccion">
+        <h2>Sobre mí</h2>
+
+        <div class="sobre-grid">
+            <p class="sobre-texto">
+                Soy una estudiante con mucho entusiasmo por recibirme, quiero aprender cada vez más y poder crecer en lo que me gusta.
+            </p>
+
+            <div class="sobre-imagen">
+                <!-- Asegurate que la ruta y el nombre coincidan -->
+                <img src="imagenes/negdigitales.jpg" alt="Imagen sobre negocios digitales">
+            </div>
+        </div>
+
+        <h3 class="subtitulo">Conocimientos</h3>
+        <div class="conocimientos-grid">
+            <div class="icono">HTML</div>
+            <div class="icono">CSS</div>
+            <div class="icono">JavaScript</div>
+            <div class="icono">Google Ads</div>
+        </div>
+    </section>
+<script>
+    // ------------------------
+    // AUMENTAR Y DISMINUIR TEXTO
+    // ------------------------
+    let tamaño = 100; // 100% tamaño base
+
+    document.getElementById("aumentar").onclick = function () {
+        tamaño += 10;
+        document.body.style.fontSize = tamaño + "%";
+    };
+
+    document.getElementById("disminuir").onclick = function () {
+        tamaño -= 10;
+        if (tamaño < 60) tamaño = 60; // Tamaño mínimo
+        document.body.style.fontSize = tamaño + "%";
+    };
+
+    // ------------------------
+    // CAMBIAR TEMA (COLORES)
+    // ------------------------
+    let temaAlternativo = false;
+
+    document.getElementById("tema").onclick = function () {
+        temaAlternativo = !temaAlternativo;
+
+        if (temaAlternativo) {
+            // Tema claro
+            document.documentElement.style.setProperty("--fondo-principal", "#f4f4f4");
+            document.documentElement.style.setProperty("--fondo-seccion", "#ffffff");
+            document.documentElement.style.setProperty("--texto", "#000000");
+            document.documentElement.style.setProperty("--nav", "#e0e0e0");
+        } else {
+            // Tema oscuro original
+            document.documentElement.style.setProperty("--fondo-principal", "#2f2f33");
+            document.documentElement.style.setProperty("--fondo-seccion", "#3a3a3f");
+            document.documentElement.style.setProperty("--texto", "#ffffff");
+            document.documentElement.style.setProperty("--nav", "#3a3a3f");
+        }
+    };
+</script>
+
+</body>
+</html>
